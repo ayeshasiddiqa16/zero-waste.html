@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Zero Waste Future | SDG 26 · Ayesha Siddiqa's Campaign</title>
+    <!-- Google Fonts & Smooth Scroll -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F5F9EE;
+            color: #1A2E1F;
+            scroll-behavior: smooth;
+            line-height: 1.4;
+        }
+
+        :root {
+            --primary-dark: #1E4A2F;
+            --primary-mid: #2D6A4F;
+            --accent-leaf: #D4E0B2;
+            --banana-yellow: #F9E79F;
+            --jute-brown: #BC9A6C;
+            --sand-light: #FDF8E7;
+            --highlight: #F4A261;
+            --shadow-lg: 0 20px 35px -12px rgba(0, 0, 0, 0.12);
+            --glass-bg: rgba(255, 255, 245, 0.92);
+        }
+
+        /* ----- ANIMATED TOP TICKER (MOVING TITLE) ----- */
+        .moving-ticker {
+            background: #0F3B2A;
+            color: #F9E79F;
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 12px 0;
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #F4A261;
+            position: relative;
+            z-index: 100;
+        }
+        .ticker-content {
+            display: inline-block;
+            animation: scrollTicker 22s linear infinite;
+            padding-left: 100%;
+        }
+        .ticker-content span {
+            margin-right: 3rem;
+            display: inline-block;
+        }
+        .ticker-content i {
+            font-style: normal;
+            background: #F4A261;
+            color: #0F3B2A;
+            padding: 4px 12px;
+            border-radius: 40px;
+            margin: 0 12px;
+        }
+        @keyframes scrollTicker {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-100%, 0); }
+        }
+        /* pause on hover for better UX */
+        .moving-ticker:hover .ticker-content {
+            animation-play-state: paused;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        section {
+            margin: 70px 0;
+        }
+
+        h2 {
+            font-size: 2.3rem;
+            font-weight: 700;
+            margin-bottom: 1.8rem;
+            border-left: 8px solid var(--primary-mid);
+            padding-left: 24px;
+            letter-spacing: -0.02em;
+        }
+
+        .badge-sdg {
+            background: #1E4A2F;
+            color: white;
+            display: inline-block;
+            padding: 6px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(125deg, #0F3B2A 0%, #2D6A4F 100%);
+            color: white;
+            border-radius: 0 0 48px 48px;
+            padding: 3rem 0 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .hero-text h1 {
+            font-size: 3.4rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            opacity: 0.92;
+            max-width: 580px;
+        }
+
+        .sdg-26 {
+            background: #F4A261;
+            padding: 12px 28px;
+            border-radius: 60px;
+            display: inline-block;
+            font-weight: 800;
+            margin-top: 24px;
+            font-size: 1rem;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+        }
+
+        /* Solutions Grid */
+        .grid-solutions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 32px;
+            margin-top: 30px;
+        }
+
+        .sol-card {
+            background: white;
+            border-radius: 36px;
+            padding: 28px 24px;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.05);
+            transition: all 0.25s ease;
+            border: 1px solid #E2EDD3;
+        }
+
+        .sol-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 25px 35px -12px rgba(0, 0, 0, 0.12);
+        }
+
+        .sol-icon {
+            font-size: 2.6rem;
+            margin-bottom: 18px;
+        }
+
+        .sol-card h3 {
+            font-size: 1.65rem;
+            margin-bottom: 12px;
+            color: var(--primary-dark);
+        }
+
+        /* Pollution stats */
+        .pollution-stats {
+            background: var(--sand-light);
+            border-radius: 48px;
+            padding: 44px 40px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stats-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+            justify-content: space-between;
+            margin: 32px 0 24px;
+        }
+
+        .stat-item {
+            flex: 1;
+            min-width: 170px;
+            background: white;
+            border-radius: 36px;
+            padding: 28px 16px;
+            text-align: center;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.02);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary-mid);
+        }
+
+        /* ---------- STORY SECTION (PLASTIC NEVER DIES ANIMATION) ---------- */
+        .story-section {
+            background: linear-gradient(145deg, #EFF7E6, #E2EED5);
+            border-radius: 56px;
+            padding: 40px 40px 50px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .story-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        .start-story-btn {
+            background: var(--primary-dark);
+            border: none;
+            color: white;
+            font-weight: 700;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .start-story-btn:hover {
+            background: #0F3B2A;
+            transform: scale(0.97);
+        }
+        .story-timeline {
+            background: #FEF9E6;
+            border-radius: 48px;
+            padding: 30px;
+            margin-top: 20px;
+            min-height: 380px;
+            transition: all 0.2s;
+            border: 1px solid #CFDFC2;
+        }
+        .story-slide {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+            justify-content: center;
+        }
+        .story-visual {
+            flex: 1;
+            min-width: 220px;
+            text-align: center;
+            font-size: 7rem;
+            transition: 0.2s;
+        }
+        .story-text {
+            flex: 2;
+            min-width: 240px;
+        }
+        .story-text h3 {
+            font-size: 1.9rem;
+            color: var(--primary-dark);
+            margin-bottom: 16px;
+        }
+        .story-text p {
+            font-size: 1.1rem;
+            line-height: 1.45;
+            color: #2C3E2B;
+        }
+        .story-progress {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin: 30px 0 20px;
+        }
+        .progress-dot {
+            width: 12px;
+            height: 12px;
+            background: #C8D9B6;
+            border-radius: 20px;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        .progress-dot.active {
+            background: var(--primary-mid);
+            width: 32px;
+        }
+        .story-nav {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
+        .nav-story-btn {
+            background: white;
+            border: 1px solid #B8CFA5;
+            padding: 10px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .nav-story-btn:hover {
+            background: var(--primary-mid);
+            color: white;
+            border-color: var(--primary-mid);
+        }
+        /* Vending machine */
+        .vending-section {
+            background: #E9F3E0;
+            border-radius: 48px;
+            padding: 30px 30px 40px;
+        }
+        .drag-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+        .drag-item {
+            background: white;
+            border-radius: 60px;
+            padding: 14px 28px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            cursor: grab;
+            user-select: none;
+            font-weight: 600;
+            box-shadow: 0 10px 18px rgba(0, 0, 0, 0.06);
+            transition: 0.1s;
+            border: 1px solid #E2EDD3;
+        }
+        .drag-item:active { cursor: grabbing; }
+        .plastic-item { background: #E0F2FE; border-left: 8px solid #3b82f6; }
+        .jute-item, .banana-item { background: #FEF3C7; border-left: 8px solid var(--jute-brown); }
+        .vending-machine {
+            background: #2C3E2B;
+            border-radius: 48px;
+            padding: 30px;
+            color: white;
+            box-shadow: 0 20px 30px rgba(0,0,0,0.2);
+        }
+        .drop-zone {
+            background: #4A6B3F;
+            border-radius: 36px;
+            padding: 32px 20px;
+            text-align: center;
+            border: 3px dashed #C8E6B5;
+            transition: 0.2s;
+            margin-bottom: 24px;
+        }
+        .drop-zone.drag-over {
+            background: #6F9E5C;
+            border-color: #FFE484;
+        }
+        .reward-box {
+            background: #FDF6E3;
+            border-radius: 32px;
+            padding: 22px;
+            text-align: center;
+            color: #1E2A1C;
+        }
+        .reward-message { font-size: 1.2rem; font-weight: bold; margin: 8px 0; }
+        .surprise-item {
+            background: var(--banana-yellow);
+            display: inline-block;
+            padding: 8px 24px;
+            border-radius: 60px;
+            font-weight: 700;
+            margin-top: 12px;
+        }
+        .reset-btn {
+            background: var(--highlight);
+            border: none;
+            padding: 10px 28px;
+            border-radius: 40px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 16px;
+        }
+        footer {
+            background: #1E2A1C;
+            color: #CCC;
+            padding: 40px 0;
+            text-align: center;
+            border-radius: 32px 32px 0 0;
+            margin-top: 60px;
+        }
+        .credit-name {
+            color: #F9E79F;
+            font-weight: 600;
+            background: #2D6A4F;
+            display: inline-block;
+            padding: 4px 16px;
+            border-radius: 60px;
+            margin-top: 12px;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 780px) {
+            .hero-text h1 { font-size: 2.4rem; }
+            h2 { font-size: 1.8rem; }
+            .story-visual { font-size: 4rem; }
+            .ticker-content { font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- MOVING ANIMATED TITLE (Presidency's Sustainable Campaign) -->
+<div class="moving-ticker">
+    <div class="ticker-content">
+        <span>🏛️✨ PRESIDENCY'S SUSTAINABLE CAMPAIGN 2026 ✨🏛️</span>
+      
+    </div>
+</div>
+
+<div class="hero">
+    <div class="container hero-content">
+        <div class="hero-text">
+            <div class="badge-sdg">🌍 ZERO WASTE CAMPAIGN · SDG 26 PROPOSAL</div>
+            <h1>Plastic never dies.<br>But we can stop feeding it.</h1>
+            <p> Drag, drop, and discover the future of waste-free living.</p>
+            <div class="sdg-26">🎯 SDG 26: Global Plastic Reduction Goal — Act Now</div>
+        </div>
+        <div style="font-size: 5rem;">🍃⚡</div>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Solutions -->
+    
+
+
+        <h2>📌 Zero Waste Blueprint</h2>
+        <div class="grid-solutions">
+            <div class="sol-card"><div class="sol-icon">🌍📉</div><h3>SDG 26: Plastic Reduction Goal</h3><p>SDG 12 promotes responsible consumption, but plastic pollution is escalating too fast. We need SDG 26 – a dedicated Plastic Reduction Goal that calls for immediate global action.
+
+The proposal:
+
+Phase out single-use plastics urgently
+
+Enforce a circular economy (reuse & recycle, don't waste)
+
+Governments & schools must ban unnecessary plastics and scale eco-alternatives like banana leaves and jute
+
+Why now? Because plastic never decomposes. Waiting is not an option. SDG 26 would mobilize the world to act before it's too late2bn \
+]][\
+=
+'[-;0p</p></div>
+            <div class="sol-card"><div class="sol-icon">🏫💧</div><h3>Plastic-Free Schools</h3><p>Water refill stations, reusable containers & eco-awards. Students lead the change.</p></div>
+            <div class="sol-card"><div class="sol-icon">🎁♻️</div><h3>Reward-Based Collection</h3><p>Finnish-style deposit return: collect plastic waste → earn stationery, discounts & surprises.</p></div>
+        </div>
+    </section>
+
+    <!-- PLASTIC DATA SECTION -->
+    <section>
+        <h2>📊 Plastic Pollution: The Unfinished Tragedy</h2>
+        <div class="pollution-stats">
+            <div class="stats-grid">
+                <div class="stat-item"><div class="stat-number">400M+</div><div>tonnes plastic / year</div><small>(UNEP)</small></div>
+                <div class="stat-item"><div class="stat-number">79%</div><div>in landfills or nature</div></div>
+                <div class="stat-item"><div class="stat-number">11M</div><div>tonnes enter ocean annually</div><small>→ 1 truck/min</small></div>
+                <div class="stat-item"><div class="stat-number">~500 yrs</div><div>to decompose (never truly)</div></div>
+            </div>
+            <p style="margin-top: 24px; font-weight: 500;">⚠️ Plastic never fully disappears — it breaks into microplastics, contaminating food, water, and even human blood. SDG 26 demands urgent action: phase out single-use, reward recycling, and scale natural alternatives.</p>
+        </div>
+    </section>
+
+    <!-- STORY MODULE - "PLASTIC NEVER DIES" ANIMATION -->
+    <section class="story-section">
+        <div class="story-header">
+            <h2 style="border-left-color: #F4A261; margin-bottom:0;">📽️ The Journey of a Plastic Bottle</h2>
+            <button id="startStoryBtn" class="start-story-btn">▶ START STORY &nbsp;⟳</button>
+        </div>
+        <div id="storyTimeline" class="story-timeline">
+            <div style="text-align:center; padding: 50px 20px;">✨ Click "START STORY" to witness why plastic never decomposes — an animated visual journey.</div>
+        </div>
+    </section>
+
+    <!-- VENDING MACHINE SECTION (DRAG & DROP) -->
+    <section>
+        <h2>🤖 Smart Vending Machine — Deposit Plastic, Win Surprises</h2>
+        <div class="vending-section">
+            <div class="vm-title"><p><strong>🇫🇮 Finland-inspired Circular Reward:</strong> Drag plastic into the machine → earn random eco-surprises. Jute & Banana leaf show cultural solutions.</p></div>
+            <div class="drag-area" id="dragContainer">
+                <div class="drag-item plastic-item" draggable="true" data-type="plastic" data-name="Plastic Bottle">🧴 Plastic Bottle</div>
+                <div class="drag-item plastic-item" draggable="true" data-type="plastic" data-name="Plastic Bag">🛍️ Plastic Bag</div>
+                <div class="drag-item plastic-item" draggable="true" data-type="plastic" data-name="Plastic Cup">🥤 Plastic Cup</div>
+                <div class="drag-item jute-item" draggable="true" data-type="jute" data-name="Jute Bag">🟤 Jute Bag</div>
+                <div class="drag-item banana-item" draggable="true" data-type="banana" data-name="Banana Leaf Plate">🍌 Banana Leaf Plate</div>
+            </div>
+            <div class="vending-machine">
+                <div class="drop-zone" id="dropZone"><p style="font-size:1.2rem;">⬇️ DROP YOUR ITEM HERE ⬇️</p><p style="opacity:0.8;">Drag plastic to get rewards / jute/banana = eco-lesson</p></div>
+                <div class="reward-box" id="rewardBox"><div class="reward-message" id="rewardMsg">✨ Waiting for your drop...</div><div id="surpriseContent"></div><button class="reset-btn" id="resetRewardBtn">⟳ Clear & Try Again</button></div>
+                <div class="footnote">💡 Each plastic item = random reward: steel straw, seed kit, eco notebook, coupon, etc. Circular economy in action!</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Finland & Bangladesh inspiration -->
+    <section style="background:#EBDCB8; border-radius: 36px; padding: 30px; text-align:center;">
+       
+        <p style="margin-top:24px;"><strong></strong> "Plastic never decomposes, so let us
+          embrace our sustainable solutions and use alternatives which can help us turn our
+          bangladesh into a toxic waste free nation , linking us back to our nature roots with immediate actions " </p>
+    </section>
+</div>
+
+<!-- FOOTER with Name Ayesha Siddiqa -->
+<footer>
+    <div class="container">
+        <p> | Presidency's Sustainable Campaign</p>
+        <p style="margin-top: 12px;">📢 Join the practice: plastic-free schools.</p>
+        <div class="credit-name">- Ayesha Siddiqa </div>
+        <p style="margin-top: 20px; font-size: 0.8rem;">© 2026 · Circular Future · Every drop, every drag matters</p>
+    </div>
+</footer>
+
+<script>
+    (function(){
+        // ---------- STORY MODULE (animated sequence) ----------
+        const storyData = [
+            { emoji: "🏭🌍", title: "Birth of Plastic", desc: "1950s: Plastic seems like a miracle — cheap, durable, versatile. But 'durable' means it never truly vanishes." },
+            { emoji: "🗑️🏖️", title: "Discarded in Nature", desc: "A single water bottle used for 15 minutes, then tossed. It doesn't biodegrade — it photodegrades into smaller fragments." },
+            { emoji: "🌊🐢", title: "Ocean Invasion", desc: "Over 11 million tonnes enter oceans yearly. Marine life mistakes plastic for food. The bottle becomes a ghost." },
+            { emoji: "🧪🔬", title: "Microplastics Everywhere", desc: "500+ years later: still not decomposed. Just broken into invisible toxins in soil, air, rain, and our own bodies." },
+            { emoji: "⏳❌", title: "Plastic NEVER Dies", desc: "Unlike banana leaf (weeks) or jute (months), plastic persists for millennia. Only solution: stop production & switch to circular alternatives." }
+        ];
+        let currentStoryStep = 0;
+        const storyContainer = document.getElementById('storyTimeline');
+        const startBtn = document.getElementById('startStoryBtn');
+
+        function renderStoryStep(stepIndex) {
+            const step = storyData[stepIndex];
+            if(!step) return;
+            storyContainer.innerHTML = `
+                <div class="story-slide">
+                    <div class="story-visual">${step.emoji}</div>
+                    <div class="story-text">
+                        <h3>${step.title}</h3>
+                        <p>${step.desc}</p>
+                        <div style="margin-top: 20px; background:#E7F0DD; border-radius: 60px; padding: 8px 16px; display: inline-block;">🔬 ${stepIndex+1}/${storyData.length} · Plastic decomposition time: never → microplastics</div>
+                    </div>
+                </div>
+                <div class="story-progress" id="storyProgressDots"></div>
+                <div class="story-nav">
+                    <button id="storyPrevBtn" class="nav-story-btn" ${stepIndex === 0 ? 'disabled' : ''}>◀ Previous</button>
+                    <button id="storyNextBtn" class="nav-story-btn">${stepIndex === storyData.length-1 ? 'Finish ▶' : 'Next ▶'}</button>
+                </div>
+            `;
+            const dotsContainer = document.getElementById('storyProgressDots');
+            if(dotsContainer){
+                storyData.forEach((_, idx) => {
+                    const dot = document.createElement('div');
+                    dot.classList.add('progress-dot');
+                    if(idx === stepIndex) dot.classList.add('active');
+                    dot.addEventListener('click', () => {
+                        currentStoryStep = idx;
+                        renderStoryStep(currentStoryStep);
+                    });
+                    dotsContainer.appendChild(dot);
+                });
+            }
+            const prevBtn = document.getElementById('storyPrevBtn');
+            const nextBtn = document.getElementById('storyNextBtn');
+            if(prevBtn) prevBtn.addEventListener('click', () => {
+                if(currentStoryStep > 0){
+                    currentStoryStep--;
+                    renderStoryStep(currentStoryStep);
+                }
+            });
+            if(nextBtn) nextBtn.addEventListener('click', () => {
+                if(currentStoryStep < storyData.length-1){
+                    currentStoryStep++;
+                    renderStoryStep(currentStoryStep);
+                } else {
+                    storyContainer.innerHTML = `<div style="text-align:center; padding:50px 20px;"><span style="font-size:4rem;">🌱♻️</span><h3>Story complete: Plastic never decomposes — but YOU can rewrite the ending.</h3><p>Support banana leaves, jute, and plastic-free policies. SDG 26 is our chance.</p><button id="restartStoryBtn" class="start-story-btn" style="margin-top:20px;">Watch Again</button></div>`;
+                    const restart = document.getElementById('restartStoryBtn');
+                    if(restart) restart.addEventListener('click', () => { currentStoryStep = 0; renderStoryStep(0); });
+                }
+            });
+        }
+
+        startBtn.addEventListener('click', () => {
+            currentStoryStep = 0;
+            renderStoryStep(0);
+        });
+
+        // ---------- VENDING MACHINE LOGIC ----------
+        const dragItems = document.querySelectorAll('.drag-item');
+        const dropZone = document.getElementById('dropZone');
+        const rewardMsgDiv = document.getElementById('rewardMsg');
+        const surpriseContentDiv = document.getElementById('surpriseContent');
+        const resetBtn = document.getElementById('resetRewardBtn');
+
+        const surpriseRewards = [
+            { emoji: "🥤✨", text: "Reusable Stainless Steel Straw — kills 500+ plastic straws habit" },
+            { emoji: "📓🌿", text: "Recycled Paper Notebook — 100% post-consumer waste" },
+            { emoji: "🛍️💚", text: "Zero-Waste Shop Voucher — 20% off" },
+            { emoji: "🌱🌸", text: "Seed Packet — Grow basil & help pollinators" },
+            { emoji: "🧴🚫", text: "Bamboo Toothbrush — plastic-free smile" },
+            { emoji: "♻️🎁", text: "Reusable Produce Bags — 5 pack" },
+            { emoji: "💧🚰", text: "Refillable Bottle Sticker — 'I choose refill'" },
+            { emoji: "🍌🌎", text: "Banana Leaf Starter Guide + compost tips" }
+        ];
+
+        function getRandomSurprise() { return surpriseRewards[Math.floor(Math.random() * surpriseRewards.length)]; }
+        function resetRewardDisplay() { rewardMsgDiv.innerText = "✨ Waiting for your drop..."; surpriseContentDiv.innerHTML = ""; }
+
+        function processDrop(itemType, itemName) {
+            if (itemType === 'plastic') {
+                const reward = getRandomSurprise();
+                rewardMsgDiv.innerHTML = `✅ <strong>Accepted: ${itemName}</strong> — Circular reward unlocked!`;
+                surpriseContentDiv.innerHTML = `<div class="surprise-item">🎁 SURPRISE! ${reward.emoji} ${reward.text}</div><p style="margin-top:8px;">♻️ Finland-inspired: you just diverted plastic from nature.</p>`;
+                dropZone.style.transform = "scale(0.98)";
+                setTimeout(() => { dropZone.style.transform = ""; }, 150);
+                let counterSpan = document.getElementById('plasticCounter');
+                if(counterSpan) {
+                    let val = parseInt(counterSpan.innerText) || 0;
+                    counterSpan.innerText = val + 1;
+                }
+            } else if (itemType === 'jute') {
+                rewardMsgDiv.innerHTML = `🧶 <strong>${itemName} — Sustainable heritage material!</strong>`;
+                surpriseContentDiv.innerHTML = `<div style="background:#E5D3B0; border-radius:24px; padding:12px;">🌾 Jute is 100% biodegradable & plastic-free. This vending machine is for plastic recycling, but jute bags replace millions of plastic bags. Great choice!</div>`;
+            } else if (itemType === 'banana') {
+                rewardMsgDiv.innerHTML = `🍌 <strong>${itemName} — Zero-waste icon</strong>`;
+                surpriseContentDiv.innerHTML = `<div style="background:#F9E79F; border-radius:24px; padding:12px;">🍃 Banana leaves decompose in <strong>weeks</strong> into fertilizer. Inspired by Bangladesh: switch plastic plates with banana leaves — elegant, safe, regenerative.<br>⚠️ Machine only accepts plastic for rewards, but nature thanks you.</div>`;
+            } else { rewardMsgDiv.innerHTML = "⚠️ Unknown item."; surpriseContentDiv.innerHTML = ""; }
+        }
+
+        for (let item of dragItems) {
+            item.addEventListener('dragstart', function(e) {
+                const dragType = this.getAttribute('data-type');
+                const dragName = this.getAttribute('data-name') || this.innerText.trim();
+                e.dataTransfer.setData('text/plain', JSON.stringify({ type: dragType, name: dragName }));
+                e.dataTransfer.effectAllowed = 'copy';
+                this.classList.add('dragging');
+            });
+            item.addEventListener('dragend', function(e) { this.classList.remove('dragging'); });
+        }
+        dropZone.addEventListener('dragover', (e) => { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; dropZone.classList.add('drag-over'); });
+        dropZone.addEventListener('dragleave', () => { dropZone.classList.remove('drag-over'); });
+        dropZone.addEventListener('drop', function(e) {
+            e.preventDefault();
+            dropZone.classList.remove('drag-over');
+            let raw = e.dataTransfer.getData('text/plain');
+            if (!raw) return;
+            try {
+                const { type, name } = JSON.parse(raw);
+                processDrop(type, name);
+            } catch(err) {
+                if (raw.includes('Plastic')) processDrop('plastic', 'Plastic Item');
+                else if (raw.includes('Jute')) processDrop('jute', 'Jute Bag');
+                else if (raw.includes('Banana')) processDrop('banana', 'Banana Leaf');
+                else processDrop('plastic', 'Recyclable');
+            }
+        });
+        resetBtn.addEventListener('click', () => resetRewardDisplay());
+
+        const counterDiv = document.createElement('div');
+        counterDiv.style.marginTop = '20px';
+        counterDiv.style.fontWeight = 'bold';
+        counterDiv.style.backgroundColor = '#2D6A4F';
+        counterDiv.style.color = 'white';
+        counterDiv.style.padding = '14px';
+        counterDiv.style.borderRadius = '60px';
+        counterDiv.style.textAlign = 'center';
+        counterDiv.innerHTML = `🌍 Community Impact: <span id="plasticCounter">0</span> plastic items recovered & rewarded 🌀`;
+        document.querySelector('.vending-machine').appendChild(counterDiv);
+        const counterSpan = document.getElementById('plasticCounter');
+        const originalProc = processDrop;
+        window.processDropGlobal = function(typ, nam) { 
+            originalProc(typ, nam);
+            if (typ === 'plastic' && counterSpan) {
+                let curr = parseInt(counterSpan.innerText) || 0;
+                counterSpan.innerText = curr + 1;
+            }
+        };
+        const newDrop = function(e) {
+            e.preventDefault();
+            dropZone.classList.remove('drag-over');
+            let raw = e.dataTransfer.getData('text/plain');
+            if (!raw) return;
+            try {
+                const { type, name } = JSON.parse(raw);
+                window.processDropGlobal(type, name);
+            } catch(err) { if (raw.includes('Plastic')) window.processDropGlobal('plastic','Item'); else if (raw.includes('Jute')) window.processDropGlobal('jute','Jute'); else if (raw.includes('Banana')) window.processDropGlobal('banana','Banana'); else window.processDropGlobal('plastic','Recyclable'); }
+        };
+        dropZone.removeEventListener('drop', dropZone.dropHandler);
+        dropZone.addEventListener('drop', newDrop);
+        resetBtn.addEventListener('click', () => resetRewardDisplay());
+        const mobileHelper = document.createElement('div');
+        mobileHelper.style.marginTop = '16px';
+        mobileHelper.style.fontSize = '0.8rem';
+        mobileHelper.style.background = '#FEF5E0';
+        mobileHelper.style.padding = '10px';
+        mobileHelper.style.borderRadius = '28px';
+        mobileHelper.style.textAlign = 'center';
+        mobileHelper.innerHTML = '📱 <strong>Pro tip:</strong> Drag plastic items into the green zone. Jute/Banana show natural alternatives. Finland-style recycling at your fingertips.';
+        document.querySelector('.vending-section').appendChild(mobileHelper);
+        if(counterSpan) counterSpan.innerText = 0;
+    })();
+</script>
+</body>
+</html>
